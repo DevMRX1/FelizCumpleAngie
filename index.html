@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Romantic Web</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Brillitos de fondo -->
+    <div id="sparkles"></div>
+
+    <!-- Texto cumpleaños como título -->
+    <div id="birthday-text">
+        <span>F</span><span>e</span><span>l</span><span>i</span><span>z</span>
+        <span> </span>
+        <span>c</span><span>u</span><span>m</span><span>p</span><span>l</span><span>e</span><span>a</span><span>ñ</span><span>o</span><span>s</span>
+        <span> </span>
+        <span>A</span><span>n</span><span>g</span><span>i</span><span>e</span>
+    </div>
+
+    <!-- Contenedor del cubo -->
+    <div id="cube-container">
+        <div id="cube">
+            <img src="foto1.jpg" class="face front">
+            <img src="foto2.jpg" class="face back">
+            <img src="foto3.jpg" class="face left">
+            <img src="foto4.jpg" class="face right">
+            <img src="foto5.jpg" class="face top">
+            <img src="foto6.jpg" class="face bottom">
+        </div>
+    </div>
+
+    <!-- Crédito debajo del cubo -->
+    <div id="credit-text">
+        desarrollado por: @devDeyviCH
+    </div>
+
+    <!-- Rosas flotando debajo -->
+    <div id="roses"></div>
+
+    <!-- Reproductor de música -->
+    <audio id="background-music" loop>
+        <source src="Tiktok2.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <script src="script.js"></script>
+    <script>
+        // Música que se reproduce con cualquier toque/click
+        const music = document.getElementById('background-music');
+        let musicStarted = false;
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(() => console.log("No se pudo reproducir la música."));
+                musicStarted = true;
+                document.removeEventListener('click', startMusic);
+                document.removeEventListener('touchstart', startMusic);
+            }
+        }
+        document.addEventListener('click', startMusic);
+        document.addEventListener('touchstart', startMusic);
+
+        // Brillitos cayendo
+        function createSparkles(total = 50) {
+            const container = document.getElementById('sparkles');
+            for (let i = 0; i < total; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.width = 2 + Math.random() * 5 + 'px';
+                s.style.height = s.style.width;
+                s.style.animationDelay = Math.random() * 12 + 's';
+                s.style.animationDuration = 10 + Math.random() * 10 + 's';
+                container.appendChild(s);
+            }
+        }
+        createSparkles(50);
+    </script>
+</body>
+</html>
